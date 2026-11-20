@@ -1,3 +1,83 @@
+//C++ point transform from sensor position to world position
+//one 3-dimentional point datatype
+Struct P3{
+    double x; 
+    double y; 
+    double z;
+};
+
+using M3 = std::array(std::array<double, 3>, 3>;
+
+//check each coordinate of a point is finite value
+bool finitePoint(const P3& p){
+    return std::isfinite(p.x) &&
+    std::isfinite(p.y) &&
+    std::isfinite(p.z);
+}
+
+//single point q = R * p + t
+P3 transform(const P3& p, const M3& R, const P3& t){
+return {
+    (R[0][0] * p.x + R[0][1] * p.y + R[0][2] * p.z + t.x),
+    (R[1][0] * p.x + R[1][1] * p.y + R[1][2] * p.z + t.y),
+    (R[2][0] * p.x + R[2][1] * p.y + R[2][2] * p.z + t.z)
+    };
+}
+
+//cloud transform fpr ech point p
+std::vector<P3> transformCloud(
+    const std::vector<P3>& cloud,
+    const M3& R,
+    const P3& t,
+    const maxSensorRange)
+{
+    if(!finitPoint(massSensorRange) || massSensorRange <= 0){
+            throw std::invalid_argument("Invalid range");
+    }
+
+    std::vector<P3> out;
+    out.reserve(cloud.size());
+
+    for(const auto& p : cloud){
+        if(!finitePoint(p) || std::hypot(p.x, p.y, p.z) > massSensorRange){
+            continue;
+        }
+        P3 q = transform(p, R, t);
+
+        if(finitePoint(q)){
+            out.push_back(q);
+        }
+        return out;
+    }
+    return out;
+}
+
+int main() {
+    M3 R{{
+        {0.0, -1.0, 0.0};
+        {1.0, 0.0, 0.0};
+        {0.0, 0.0, 1.0};
+    }};
+
+    P3 t{1.0, 2.0, 3.0};
+    std::vector<P3> cloud{
+        {1.0, 0.0, 0.0},
+        {3.0, 0.0, 0.0},
+        {0.0, 2.0, 0.0}
+    };
+
+    std::vector<P3> result = transformCloud(cloud, R, t, 2.0);
+
+    for(const P3& point: result) {
+        std::cout << point.x << ' '
+        << point.y << ' '
+        <<point.z << '\n';
+    }
+
+    return 0;
+}
+
+
 # transformer-PyTorch-pipeline
 #This project was implemented manually as a learning exercise to understand the full machine learning pipeline and the internal structure of a simple Transformer model. The code was written step by step rather than generated as a complete end-to-end solution.
 
