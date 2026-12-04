@@ -1,7 +1,5 @@
 
-
-
-# transformer-PyTorch-pipeline
+# Transformer-PyTorch-Pipeline
 #This project was implemented manually as a learning exercise to understand the full machine learning pipeline and the internal structure of a simple Transformer model. The code was written step by step rather than generated as a complete end-to-end solution.
 
 import torch 
