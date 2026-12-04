@@ -1,12 +1,12 @@
 //C++ point transform from sensor position to world position
 //one 3-dimentional point datatype
-Struct P3{
+struct P3{
     double x; 
     double y; 
     double z;
 };
 
-using M3 = std::array(std::array<double, 3>, 3>;
+using M3 = std::array<std::array<double, 3>, 3>;
 
 //check each coordinate of a point is finite value
 bool finitePoint(const P3& p){
@@ -29,9 +29,9 @@ std::vector<P3> transformCloud(
     const std::vector<P3>& cloud,
     const M3& R,
     const P3& t,
-    const maxSensorRange)
+    const double maxSensorRange)
 {
-    if(!finitPoint(massSensorRange) || massSensorRange <= 0){
+    if(!std::isfinit(maxSensorRange) || maxSensorRange <= 0){
             throw std::invalid_argument("Invalid range");
     }
 
@@ -47,16 +47,16 @@ std::vector<P3> transformCloud(
         if(finitePoint(q)){
             out.push_back(q);
         }
-        return out;
+        
     }
     return out;
 }
 
 int main() {
     M3 R{{
-        {0.0, -1.0, 0.0};
-        {1.0, 0.0, 0.0};
-        {0.0, 0.0, 1.0};
+        {0.0, -1.0, 0.0},
+        {1.0, 0.0, 0.0},
+        {0.0, 0.0, 1.0}
     }};
 
     P3 t{1.0, 2.0, 3.0};
@@ -111,7 +111,7 @@ val_set = df.iloc[train_size:train_size + val_size].copy()
 test_set = df.iloc[train_size + val_size:].copy()
 print("Train:", len(train_set))
 print("Validation:", len(val_set))
-print("Test": len(test_set))
+print("Test", (test_set))
 
 X_train = train_set.drop(columns = [target_column]).copy()
 y_train = train_set[target_column].copy()
@@ -197,7 +197,7 @@ class SimpleTransformer(nn.Module):
         x = self.fc(x)
         return x
 
-model = SimpleTransformer(d_model = 128, nhead = 4, num_layers = 2, num_classes =2)
+model = SimpleTransformer(d_model = 128, nhead = 4, num_layer = 2, num_classes =2)
 criterion = nn.CrossEntropyLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr = 0.001)
 
@@ -217,7 +217,7 @@ for epoch in range(epochs):
         optimizer.step()
         train_loss += (loss.item())
         prediction = output.argmax(dim = 1)
-        train_correct += (prediction = y_batch).sum().item()
+        train_correct += (prediction == y_batch).sum().item()
         train_total += (y_batch.size(0))
     
     train_accuracy = (train_correct / train_total)
